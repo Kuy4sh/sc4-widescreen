@@ -5,23 +5,39 @@ Runs SimCity 4 Deluxe (1.1.641) at your desktop resolution and refresh
 rate (e.g. 1920x1080, 165 Hz) in a borderless window. Alt-tab just works.
 
 
-INSTALL
--------
-Copy the two files INSIDE this zip's "Apps" folder into the game's Apps
-folder, next to "SimCity 4.exe":
+WHAT'S IN THIS ZIP
+------------------
+    Apps\dsound.dll        the mod
+    Apps\sc4panorama.ini   its settings
+    README.txt             this file
+    LICENSE.txt            MIT license (no need to copy it anywhere)
 
+
+INSTALL (drag and drop)
+-----------------------
+1. Open your game folder, the one that contains the "Apps" folder:
+       GOG:   <GOG games folder>\SimCity 4 Deluxe Edition
+       Steam: <Steam folder>\steamapps\common\SimCity 4 Deluxe
+   Not sure where it is? In Steam: right-click the game > Manage >
+   Browse local files. In GOG Galaxy: the game's settings button >
+   Manage installation > Show folder.
+
+2. Drag the "Apps" folder from this zip onto that game folder.
+   When Windows says the folder already exists, choose to merge it
+   (or "Replace the files in the destination").
+
+3. Start the game as usual. That's it.
+
+Afterwards the game's Apps folder holds two new files, right next to
+"SimCity 4.exe":
     dsound.dll
     sc4panorama.ini
 
-The game's Apps folder:
-    GOG:   <GOG games folder>\SimCity 4 Deluxe Edition\Apps
-    Steam: <Steam folder>\steamapps\common\SimCity 4 Deluxe\Apps
+Nothing goes anywhere else. If you prefer, copy those two files into
+the Apps folder by hand instead of dragging the folder.
 
-Shortcut: drag the zip's "Apps" folder as it is onto the game folder
-("SimCity 4 Deluxe Edition" or "SimCity 4 Deluxe"). If Windows asks
-whether to merge the folders, say yes.
-
-Nothing needs to go anywhere else. Then start the game as usual.
+If the game is under "Program Files", Windows may ask for administrator
+permission while copying. Click Continue.
 
 
 UNINSTALL

@@ -30,12 +30,13 @@ rc /nologo /fo build\panorama.res src\panorama.rc || exit /b 1
 link /nologo /DLL /DEF:src\dsound_proxy.def /OUT:build\dsound.dll /OPT:REF /OPT:ICF /RELEASE ^
     %OBJS% build\panorama.res kernel32.lib user32.lib dxguid.lib || exit /b 1
 
-rem package: README.txt + an Apps folder to drag into the game folder
+rem package: README.txt + LICENSE.txt + an Apps folder to drag into the game folder
 set "PKG=build\SC4-Panorama-%VER%"
 md "%PKG%\Apps"
 copy /y build\dsound.dll "%PKG%\Apps\" >nul || exit /b 1
 copy /y package\sc4panorama.ini "%PKG%\Apps\" >nul || exit /b 1
 copy /y package\README.txt "%PKG%\" >nul || exit /b 1
+copy /y LICENSE "%PKG%\LICENSE.txt" >nul || exit /b 1
 powershell -NoProfile -Command "Compress-Archive -Path '%PKG%\*' -DestinationPath 'build\SC4-Panorama-%VER%.zip' -Force" || exit /b 1
 
 echo.
