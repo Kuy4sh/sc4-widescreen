@@ -1,0 +1,32 @@
+# Build output
+build/
+out/
+bin/
+obj/
+Debug/
+Release/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# Game binaries and EA files (never committed)
+*.exe
+*.dll
+*.dat
+*.sc4
+
+# Logs
+logs/
+*.log
+
+# Node
+node_modules/
+
+# Editor / OS
+.vs/
+.vscode/
+*.user
+Thumbs.db
+desktop.ini

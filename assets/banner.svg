@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1026"/>
+      <stop offset="0.55" stop-color="#1b2a5c"/>
+      <stop offset="1" stop-color="#e0785a"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffd27a" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="frame"><rect x="0" y="0" width="1280" height="360" rx="18"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="360" fill="url(#sky)"/>
+
+    <!-- stars -->
+    <g fill="#ffffff" opacity="0.7">
+      <circle cx="90" cy="40" r="1.4"/><circle cx="210" cy="78" r="1"/><circle cx="330" cy="30" r="1.2"/>
+      <circle cx="470" cy="62" r="1"/><circle cx="760" cy="36" r="1.3"/><circle cx="880" cy="84" r="1"/>
+      <circle cx="1010" cy="44" r="1.2"/><circle cx="1150" cy="70" r="1"/><circle cx="1230" cy="28" r="1.4"/>
+    </g>
+
+    <!-- distant skyline -->
+    <path fill="#24305f" opacity="0.85" d="M0 280 L0 230 L40 230 L40 205 L70 205 L70 240 L110 240 L110 190 L150 190 L150 235 L200 235 L200 215 L240 215 L240 175 L270 175 L270 230 L330 230 L330 200 L370 200 L370 245 L420 245 L420 185 L455 185 L455 225 L510 225 L510 205 L560 205 L560 240 L610 240 L610 195 L650 195 L650 230 L700 230 L700 170 L735 170 L735 225 L790 225 L790 200 L840 200 L840 245 L890 245 L890 190 L930 190 L930 230 L980 230 L980 210 L1030 210 L1030 180 L1065 180 L1065 235 L1120 235 L1120 205 L1170 205 L1170 240 L1230 240 L1230 215 L1280 215 L1280 280 Z"/>
+
+    <!-- near skyline -->
+    <path fill="#0d1330" d="M0 360 L0 270 L60 270 L60 245 L95 245 L95 280 L150 280 L150 230 L185 230 L185 215 L215 215 L215 275 L280 275 L280 250 L330 250 L330 285 L390 285 L390 240 L420 240 L420 200 L450 200 L450 270 L520 270 L520 255 L575 255 L575 290 L640 290 L640 245 L690 245 L690 275 L750 275 L750 225 L780 225 L780 210 L810 210 L810 280 L870 280 L870 250 L925 250 L925 290 L990 290 L990 235 L1030 235 L1030 270 L1090 270 L1090 245 L1135 245 L1135 285 L1200 285 L1200 255 L1280 255 L1280 360 Z"/>
+
+    <!-- window lights -->
+    <g fill="#ffd27a" opacity="0.85">
+      <rect x="160" y="242" width="5" height="5"/><rect x="172" y="258" width="5" height="5"/>
+      <rect x="428" y="212" width="5" height="5"/><rect x="438" y="230" width="5" height="5"/><rect x="428" y="248" width="5" height="5"/>
+      <rect x="788" y="222" width="5" height="5"/><rect x="798" y="240" width="5" height="5"/><rect x="788" y="258" width="5" height="5"/>
+      <rect x="1000" y="248" width="5" height="5"/><rect x="1012" y="262" width="5" height="5"/>
+      <rect x="66" y="256" width="5" height="5"/><rect x="1100" y="258" width="5" height="5"/>
+    </g>
+
+    <!-- aspect ratio frames (21:9 and 32:9 inside 16:9) -->
+    <g fill="none" stroke-width="2">
+      <rect x="480" y="40" width="320" height="180" rx="6" stroke="#ffffff" stroke-opacity="0.25" stroke-dasharray="6 6"/>
+      <rect x="370" y="68" width="540" height="124" rx="6" stroke="#9ec5ff" stroke-opacity="0.55"/>
+      <rect x="160" y="96" width="960" height="68" rx="6" stroke="#ffd27a" stroke-opacity="0.9"/>
+    </g>
+    <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="1">
+      <text x="488" y="58" fill="#ffffff" fill-opacity="0.55">16:9</text>
+      <text x="378" y="86" fill="#9ec5ff">21:9</text>
+      <text x="168" y="114" fill="#ffd27a">32:9</text>
+    </g>
+
+    <!-- title -->
+    <g font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">
+      <text x="640" y="142" font-size="44" font-weight="800" fill="#ffffff" letter-spacing="2">SC4 PANORAMA</text>
+    </g>
+    <rect x="440" y="300" width="400" height="2" fill="url(#glow)"/>
+    <text x="640" y="330" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#ffffff" fill-opacity="0.8" letter-spacing="3">ANY RESOLUTION · HIGH REFRESH RATE · NO SHORTCUT EDITS</text>
+  </g>
+</svg>
