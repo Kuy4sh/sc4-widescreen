@@ -12,6 +12,7 @@
   <img alt="Game version" src="https://img.shields.io/badge/SimCity%204-1.1.641-3b82f6?style=for-the-badge"/>
   <img alt="Platform" src="https://img.shields.io/badge/Windows-x86%20(32--bit)-0ea5e9?style=for-the-badge&logo=windows&logoColor=white"/>
   <img alt="License" src="https://img.shields.io/badge/license-MIT-22c55e?style=for-the-badge"/>
+  <a href="https://www.moddb.com/mods/sc4-panorama"><img alt="ModDB" src="https://img.shields.io/badge/ModDB-SC4%20Panorama-c8102e?style=for-the-badge"/></a>
 </p>
 
 [Features](#-features) · [Install](#-install) · [Settings](#%EF%B8%8F-settings) · [Why borderless?](#-why-borderless) · [How it works](#-how-it-works) · [Troubleshooting](#-troubleshooting) · [Known issues](#%EF%B8%8F-known-issues) · [Building](#%EF%B8%8F-building)
@@ -53,7 +54,7 @@
 
 ## 📦 Install
 
-Download the zip from the [latest release](https://github.com/Kuy4sh/sc4-widescreen/releases/latest), or [build it yourself](#%EF%B8%8F-building). It contains `README.txt`, `LICENSE.txt` and an **`Apps`** folder with two files: `dsound.dll` and `sc4panorama.ini`.
+Download the zip from the [latest release](https://github.com/Kuy4sh/sc4-widescreen/releases/latest) or from [ModDB](https://www.moddb.com/mods/sc4-panorama), or [build it yourself](#%EF%B8%8F-building). It contains `README.txt`, `LICENSE.txt` and an **`Apps`** folder with two files: `dsound.dll` and `sc4panorama.ini`.
 
 1. Drag the `Apps` folder into your game folder and let Windows merge it:
    - GOG: `...\SimCity 4 Deluxe Edition\`
