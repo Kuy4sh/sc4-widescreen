@@ -9,7 +9,7 @@
 
 config_t cfg;
 
-/* install.bat and uninstall.bat look for this text to recognise our dll. Keep it. */
+/* Name and version as plain text inside the dll, so this file can be recognised. */
 const char panorama_tag[] = "SC4Panorama/" PANORAMA_VERSION;
 
 static char ini_path[MAX_PATH];
@@ -63,7 +63,7 @@ static int ini_number(const char *section, const char *key, int fallback)
 
 /*
  * Only SimCity 4 Deluxe 1.1.641 (GOG, Steam, EA) is supported. On anything else
- * we stay out of the way. The version is read from the game's own version
+ * the mod stays out of the way. The version is read from the game's own version
  * resource, which is already in memory.
  */
 static int game_version_ok(void)

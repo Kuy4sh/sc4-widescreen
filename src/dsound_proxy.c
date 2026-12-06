@@ -2,7 +2,7 @@
  * dsound_proxy.c - stand in for the real dsound.dll.
  *
  * The game imports DSOUND.dll, so Windows loads the dsound.dll in the game's
- * folder (this mod) before the one in System32. That gives us a chance to run
+ * folder (this mod) before the one in System32. That gives the mod a chance to run
  * before the game's own code, which is when its command line is read.
  *
  * Every DirectSound function is passed on, untouched, to the real dsound.dll

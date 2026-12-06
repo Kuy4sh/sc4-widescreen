@@ -4,21 +4,21 @@
  * How the mod works, in short:
  *
  *   SC4 Panorama is a dsound.dll that sits next to "SimCity 4.exe". The game
- *   imports DSOUND.dll, so Windows loads our file before the game starts.
- *   From there we:
+ *   imports DSOUND.dll, so Windows loads this file before the game starts.
+ *   From there the mod:
  *
- *     1. read sc4panorama.ini                          (main.c)
- *     2. pass every DirectSound call on to the real
+ *     1. reads sc4panorama.ini                         (main.c)
+ *     2. passes every DirectSound call on to the real
  *        Windows dsound.dll, so sound works as usual    (dsound_proxy.c)
- *     3. add our display options to the game's
+ *     3. adds the mod's display options to the game's
  *        command line: -w or -f, -r<width>x<height>x32  (cmdline.c)
- *     4. borderless mode: remove the window frame and
- *        cover the screen                               (borderless.c)
- *        fullscreen mode: ask for a high refresh rate   (fullscreen.c)
+ *     4. borderless mode: removes the window frame and
+ *        covers the screen                              (borderless.c)
+ *        fullscreen mode: asks for a high refresh rate  (fullscreen.c)
  *
  *   "Hooking" here always means the same thing: in the game's import table
- *   (the list of Windows functions it calls) we swap one entry for our own
- *   function, which adjusts the arguments and then calls the real one
+ *   (the list of Windows functions it calls) one entry is swapped for a
+ *   replacement function, which adjusts the arguments and then calls the real one
  *   (iat.c). The game's files are never changed. The only file this dll
  *   writes is sc4panorama.log, and only when Log=1. It never goes online.
  */

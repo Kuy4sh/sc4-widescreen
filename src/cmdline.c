@@ -1,12 +1,12 @@
 /*
- * cmdline.c - pass our display options to the game.
+ * cmdline.c - pass the mod's display options to the game.
  *
  * SimCity 4 reads its options from the command line once, at startup:
  *   -w / -f                                   windowed / fullscreen
  *   -CustomResolution:enabled -r1920x1080x32  any resolution (the in-game list stops at 1600x1200)
  *
- * We hook GetCommandLineA and give the game a copy of its command line where
- * those options are replaced by ours. Everything else (e.g. GOG's -CPUCount:1)
+ * GetCommandLineA is hooked so the game gets a copy of its command line where
+ * those options are replaced by the ones from sc4panorama.ini. Everything else (e.g. GOG's -CPUCount:1)
  * stays as it was. This is why no shortcut or launcher needs editing.
  */
 #include "panorama.h"
@@ -14,7 +14,7 @@
 
 static char *new_cmdline;
 
-/* Options we set ourselves, so any existing copy is dropped. */
+/* Options the mod sets itself, so any existing copy is dropped. */
 static int is_display_option(const char *arg, int len)
 {
     if (len == 2 && arg[0] == '-' && ((arg[1] | 32) == 'w' || (arg[1] | 32) == 'f'))
@@ -30,7 +30,7 @@ static char *build_cmdline(const char *original)
     char *result, *out;
     int len, quoted, first = 1;
 
-    /* we add at most 47 characters ("-w -CustomResolution:enabled -r99999x99999x32") */
+    /* at most 47 characters are added ("-w -CustomResolution:enabled -r99999x99999x32") */
     result = out = HeapAlloc(GetProcessHeap(), 0, lstrlenA(original) + 64);
     if (!result)
         return (char *)original;

@@ -1,10 +1,10 @@
 /*
- * iat.c - swap one Windows function the game calls for our own.
+ * iat.c - swap one Windows function the game calls for a replacement.
  *
  * Every program has an import table: a list of the Windows functions it
  * uses, filled in with their addresses when it starts. Replacing one address
- * there makes the game call our function instead. Our function usually fixes
- * up the arguments and then calls the original, which iat_hook returns.
+ * there makes the game call the replacement instead. The replacement usually
+ * fixes up the arguments and then calls the original, which iat_hook returns.
  *
  * Only the game's own table is touched, in memory. Nothing on disk changes,
  * and other programs are not affected.

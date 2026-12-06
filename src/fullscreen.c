@@ -3,18 +3,18 @@
  *
  * The game switches the display mode through DirectDraw (and sometimes
  * ChangeDisplaySettingsA) without asking for a refresh rate, so Windows
- * picks 60 Hz. We fill in the rate from sc4panorama.ini, or the highest the
- * monitor supports. If the monitor refuses it, the game's own request is
+ * picks 60 Hz. The mod fills in the rate from sc4panorama.ini, or the highest
+ * the monitor supports. If the monitor refuses it, the game's own request is
  * retried unchanged.
  *
  * Getting at DirectDraw takes two steps:
- *   - The game loads ddraw.dll late, with LoadLibrary + GetProcAddress. Our
+ *   - The game loads ddraw.dll late, with LoadLibrary + GetProcAddress. A
  *     GetProcAddress hook hands it wrapped DirectDrawCreate / DirectDrawCreateEx.
- *   - Each DirectDraw object has a method table. We replace SetDisplayMode
- *     (entry 21, the same in IDirectDraw, 2, 4 and 7) with our version.
+ *   - Each DirectDraw object has a method table. SetDisplayMode (entry 21,
+ *     the same in IDirectDraw, 2, 4 and 7) is replaced with the mod's version.
  *     Windows' compatibility layer (GOG starts the game in "Windows XP" mode)
- *     sometimes writes its own entry back, so we check again every time the
- *     game creates a DirectDraw object.
+ *     sometimes writes its own entry back, so the table is checked again every
+ *     time the game creates a DirectDraw object.
  */
 #include "panorama.h"
 
@@ -119,9 +119,9 @@ typedef HRESULT (WINAPI *SetDisplayMode1_t)(void *, DWORD, DWORD, DWORD);       
 typedef HRESULT (WINAPI *SetDisplayMode_t)(void *, DWORD, DWORD, DWORD, DWORD, DWORD);  /* 2, 4, 7     */
 
 typedef struct {
-    void **methods;   /* the method table we patched */
+    void **methods;   /* the patched method table */
     int version;      /* 1, 2, 4 or 7 */
-    void *original;   /* the SetDisplayMode that was there before us */
+    void *original;   /* the SetDisplayMode that was there before the patch */
 } patched_table_t;
 
 static patched_table_t tables[16];
@@ -199,7 +199,7 @@ static void patch_directdraw(IUnknown *object)
     static const int versions[4] = { 7, 4, 2, 1 };
     patched_table_t *t;
     IUnknown *iface;
-    void *ours;
+    void *replacement;
     int i;
 
     if (!object || !cfg.enabled)
@@ -207,7 +207,7 @@ static void patch_directdraw(IUnknown *object)
     for (i = 0; i < 4; i++) {
         if (FAILED(object->lpVtbl->QueryInterface(object, iids[i], (void **)&iface)))
             continue;
-        ours = versions[i] == 1 ? (void *)hook_SetDisplayMode1 : (void *)hook_SetDisplayMode;
+        replacement = versions[i] == 1 ? (void *)hook_SetDisplayMode1 : (void *)hook_SetDisplayMode;
 
         if ((t = table_of(iface)) == NULL && table_count < 16) {
             t = &tables[table_count++];
@@ -215,9 +215,9 @@ static void patch_directdraw(IUnknown *object)
             t->version = versions[i];
             t->original = NULL;
         }
-        /* new table, or the compatibility layer replaced our entry: (re)install */
-        if (t && t->methods[SET_DISPLAY_MODE] != ours) {
-            t->original = swap_method(t->methods, SET_DISPLAY_MODE, ours);
+        /* new table, or the compatibility layer replaced the mod's entry: (re)install */
+        if (t && t->methods[SET_DISPLAY_MODE] != replacement) {
+            t->original = swap_method(t->methods, SET_DISPLAY_MODE, replacement);
             log_line("patched IDirectDraw%d::SetDisplayMode", t->version);
         }
         iface->lpVtbl->Release(iface);
@@ -252,7 +252,7 @@ static HRESULT WINAPI wrap_DirectDrawCreateEx(GUID *driver, LPVOID *out, REFIID 
     return result;
 }
 
-/* when the game looks up DirectDrawCreate(Ex) in ddraw.dll, give it our wrappers */
+/* when the game looks up DirectDrawCreate(Ex) in ddraw.dll, give it the mod's wrappers */
 static FARPROC WINAPI hook_GetProcAddress(HMODULE module, LPCSTR name)
 {
     FARPROC proc = real_GetProcAddress(module, name);

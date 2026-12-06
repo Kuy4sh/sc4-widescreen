@@ -2,9 +2,9 @@
  * borderless.c - borderless window mode (the default).
  *
  * The game is started windowed (-w, see cmdline.c). When it creates its main
- * window we drop the title bar and frame and make the window cover the screen.
- * If the game later tries to put a frame back, move the window or shrink it
- * to fit above the taskbar, we undo that.
+ * window, its title bar and frame are dropped and the window is made to cover
+ * the screen. If the game later tries to put a frame back, move the window or
+ * shrink it to fit above the taskbar, that is undone.
  *
  * Because the display mode never changes, alt-tab is instant and the game
  * doesn't lose its textures. The README section "Why borderless?" explains
@@ -40,7 +40,7 @@ static int screen_w, screen_h;
 /*
  * The game's main window is the first top-level window with a title bar.
  * (It's called "GDriverWindow--DirectX". The game also makes a hidden
- * clipboard helper window, which we leave alone.)
+ * clipboard helper window, which is left alone.)
  */
 static HWND WINAPI hook_CreateWindowExA(DWORD ex_style, LPCSTR class_name, LPCSTR title, DWORD style,
                                         int x, int y, int w, int h, HWND parent, HMENU menu,
