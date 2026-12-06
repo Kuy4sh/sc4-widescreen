@@ -53,7 +53,7 @@
 
 ## 📦 Install
 
-Download the zip from the mod's Nexus Mods page, or [build it yourself](#%EF%B8%8F-building). It contains `README.txt`, `LICENSE.txt` and an **`Apps`** folder with two files: `dsound.dll` and `sc4panorama.ini`.
+Download the zip from the [latest release](https://github.com/Kuy4sh/sc4-widescreen/releases/latest), or [build it yourself](#%EF%B8%8F-building). It contains `README.txt`, `LICENSE.txt` and an **`Apps`** folder with two files: `dsound.dll` and `sc4panorama.ini`.
 
 1. Drag the `Apps` folder into your game folder and let Windows merge it:
    - GOG: `...\SimCity 4 Deluxe Edition\`
