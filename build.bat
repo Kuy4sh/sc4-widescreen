@@ -37,7 +37,8 @@ copy /y build\dsound.dll "%PKG%\Apps\" >nul || exit /b 1
 copy /y package\sc4panorama.ini "%PKG%\Apps\" >nul || exit /b 1
 copy /y package\README.txt "%PKG%\" >nul || exit /b 1
 copy /y LICENSE "%PKG%\LICENSE.txt" >nul || exit /b 1
-powershell -NoProfile -Command "Compress-Archive -Path '%PKG%\*' -DestinationPath 'build\SC4-Panorama-%VER%.zip' -Force" || exit /b 1
+rem make_zip.ps1: forward-slash paths and UTC timestamps (see the script header)
+powershell -NoProfile -ExecutionPolicy Bypass -File make_zip.ps1 "%PKG%" "build\SC4-Panorama-%VER%.zip" || exit /b 1
 
 echo.
 echo build\dsound.dll
