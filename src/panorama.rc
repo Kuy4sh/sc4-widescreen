@@ -1,8 +1,8 @@
 #include <winver.h>
 
 1 VERSIONINFO
-FILEVERSION     1,0,0,0
-PRODUCTVERSION  1,0,0,0
+FILEVERSION     1,1,0,0
+PRODUCTVERSION  1,1,0,0
 FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
 FILEOS          VOS_NT_WINDOWS32
 FILETYPE        VFT_DLL
@@ -12,11 +12,11 @@ BEGIN
         BLOCK "040904B0"
         BEGIN
             VALUE "FileDescription",  "SC4 Panorama - display mode helper for SimCity 4"
-            VALUE "FileVersion",      "1.0.0"
+            VALUE "FileVersion",      "1.1.0"
             VALUE "InternalName",     "sc4panorama"
             VALUE "OriginalFilename", "dsound.dll"
             VALUE "ProductName",      "SC4 Panorama"
-            VALUE "ProductVersion",   "1.0.0"
+            VALUE "ProductVersion",   "1.1.0"
             VALUE "LegalCopyright",   "MIT License"
         END
     END

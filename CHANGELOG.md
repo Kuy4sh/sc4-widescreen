@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+
+- Optional CRT (tube monitor) look: scanlines, a color stripe mask and darker
+  corners. Off by default; borderless mode only.
+- **Ctrl+F11** opens an in-game menu to switch and adjust it. The choice is
+  saved to sc4panorama.ini.
+
 ## 1.0.0 (beta)
 
 First public release.

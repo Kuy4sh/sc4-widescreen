@@ -38,6 +38,13 @@ void log_line(const char *fmt, ...)
     CloseHandle(file);
 }
 
+/* Write one value back to sc4panorama.ini; comments and other lines stay. */
+void save_setting(const char *section, const char *key, const char *value)
+{
+    if (!WritePrivateProfileStringA(section, key, value, ini_path))
+        log_line("warning: could not save %s to sc4panorama.ini, error %u", key, GetLastError());
+}
+
 /*
  * Read a number from sc4panorama.ini.
  *   missing or empty -> fallback
@@ -99,6 +106,14 @@ static void find_paths(HMODULE self)
     lstrcatA(log_path, "sc4panorama.log");
 }
 
+/* a strength from the [CRT] section, 0..100 */
+static int ini_percent(const char *key, int fallback)
+{
+    int value = ini_number("CRT", key, fallback);
+
+    return value > 100 ? 100 : value;
+}
+
 static void read_settings(void)
 {
     char mode[16];
@@ -111,6 +126,12 @@ static void read_settings(void)
 
     GetPrivateProfileStringA("Display", "Mode", "borderless", mode, sizeof mode, ini_path);
     cfg.borderless = _strnicmp(mode, "full", 4) != 0;
+
+    cfg.crt           = ini_number("CRT", "Filter", 0);
+    cfg.crt_scanlines = ini_percent("Scanlines", CRT_DEFAULT_SCANLINES);
+    cfg.crt_mask      = ini_percent("Mask", CRT_DEFAULT_MASK);
+    cfg.crt_vignette  = ini_percent("Vignette", CRT_DEFAULT_VIGNETTE);
+    cfg.crt_line_size = ini_number("CRT", "ScanlineSize", 0);
 }
 
 static BOOL start(HMODULE self)
@@ -163,6 +184,8 @@ static BOOL start(HMODULE self)
         log_line("borderless %dx%d, desktop refresh rate %u Hz",
                  cfg.width, cfg.height, desktop.dmDisplayFrequency);
     } else {
+        if (cfg.crt)
+            log_line("warning: the CRT filter needs Mode=borderless, not shown");
         if (cfg.width >= 640 && cfg.height >= 480 && !display_mode_exists(cfg.width, cfg.height)) {
             log_line("warning: %dx%d is not supported by the monitor, using the desktop size",
                      cfg.width, cfg.height);

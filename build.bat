@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions
 cd /d "%~dp0"
-set "VER=1.0.0"
+set "VER=1.1.0"
 
 set "VSW=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
 if not exist "%VSW%" (
@@ -21,14 +21,14 @@ if exist build rd /s /q build
 md build
 
 rem 32-bit dll, static C runtime (no Visual C++ redistributable needed)
-set "SRC=main iat cmdline borderless fullscreen dsound_proxy"
+set "SRC=main iat cmdline borderless crt crt_menu fullscreen dsound_proxy"
 set "CFILES=" & set "OBJS="
 for %%f in (%SRC%) do call set "CFILES=%%CFILES%% src\%%f.c" & call set "OBJS=%%OBJS%% build\%%f.obj"
 
 cl /nologo /c /O1 /Oi /W3 /MT /GS- /DNDEBUG /D_CRT_SECURE_NO_WARNINGS /Fobuild\ %CFILES% || exit /b 1
 rc /nologo /fo build\panorama.res src\panorama.rc || exit /b 1
 link /nologo /DLL /DEF:src\dsound_proxy.def /OUT:build\dsound.dll /OPT:REF /OPT:ICF /RELEASE ^
-    %OBJS% build\panorama.res kernel32.lib user32.lib dxguid.lib || exit /b 1
+    %OBJS% build\panorama.res kernel32.lib user32.lib gdi32.lib dxguid.lib || exit /b 1
 
 rem package: README.txt + LICENSE.txt + an Apps folder to drag into the game folder
 set "PKG=build\SC4-Panorama-%VER%"

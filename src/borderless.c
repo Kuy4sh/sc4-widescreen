@@ -58,8 +58,10 @@ static HWND WINAPI hook_CreateWindowExA(DWORD ex_style, LPCSTR class_name, LPCST
     ex_style &= ~FRAME_EX_STYLES;
     window = real_CreateWindowExA(ex_style, class_name, title, style, 0, 0, screen_w, screen_h,
                                   parent, menu, inst, param);
-    if (window)
+    if (window) {
         game_window = window;
+        crt_attach(window, screen_w, screen_h);
+    }
     return window;
 }
 

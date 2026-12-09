@@ -1,4 +1,4 @@
-SC4 Panorama 1.0.0
+SC4 Panorama 1.1.0
 ==================
 
 Runs SimCity 4 Deluxe (1.1.641) at your desktop resolution and refresh
@@ -59,6 +59,10 @@ SETTINGS (Apps\sc4panorama.ini, open with Notepad)
     Mode=fullscreen   The game's own fullscreen. Width, Height and
                       RefreshRate only apply in this mode. Alt-tab breaks
                       textures.
+    Filter=1          [CRT] section: old tube monitor look (scanlines,
+                      color mask, darker corners). Borderless only.
+                      Off by default. In the game, Ctrl+F11 opens a
+                      menu to switch and adjust it (arrows, Enter, Esc).
     Enabled=0         Turns the mod off without removing it.
     Log=1             Writes Apps\sc4panorama.log (for troubleshooting).
 

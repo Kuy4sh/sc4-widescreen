@@ -13,9 +13,10 @@
   <img alt="Platform" src="https://img.shields.io/badge/Windows-x86%20(32--bit)-0ea5e9?style=for-the-badge&logo=windows&logoColor=white"/>
   <img alt="License" src="https://img.shields.io/badge/license-MIT-22c55e?style=for-the-badge"/>
   <a href="https://www.moddb.com/mods/sc4-panorama"><img alt="ModDB" src="https://img.shields.io/badge/ModDB-SC4%20Panorama-c8102e?style=for-the-badge"/></a>
+  <a href="https://www.nexusmods.com/simcity4/mods/1"><img alt="Nexus Mods" src="https://img.shields.io/badge/Nexus%20Mods-SC4%20Panorama-da8e35?style=for-the-badge"/></a>
 </p>
 
-[Features](#-features) · [Install](#-install) · [Settings](#%EF%B8%8F-settings) · [Why borderless?](#-why-borderless) · [How it works](#-how-it-works) · [Troubleshooting](#-troubleshooting) · [Known issues](#%EF%B8%8F-known-issues) · [Building](#%EF%B8%8F-building)
+[Features](#-features) · [Install](#-install) · [Settings](#%EF%B8%8F-settings) · [CRT filter](#-crt-filter) · [Why borderless?](#-why-borderless) · [How it works](#-how-it-works) · [Troubleshooting](#-troubleshooting) · [Known issues](#%EF%B8%8F-known-issues) · [Building](#%EF%B8%8F-building)
 
 </div>
 
@@ -44,6 +45,12 @@
       The game executable, the .dat files and your cities stay untouched. On any game version other than 1.1.641 the mod switches itself off.
     </td>
   </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3>📺 Optional CRT filter</h3>
+      The look of a 2003 tube monitor: scanlines, a color stripe mask and darker corners. Off by default; press <kbd>Ctrl</kbd>+<kbd>F11</kbd> in game. <a href="#-crt-filter">Details</a>
+    </td>
+  </tr>
 </table>
 
 > [!NOTE]
@@ -54,7 +61,7 @@
 
 ## 📦 Install
 
-Download the zip from the [latest release](https://github.com/Kuy4sh/sc4-widescreen/releases/latest) or from [ModDB](https://www.moddb.com/mods/sc4-panorama), or [build it yourself](#%EF%B8%8F-building). It contains `README.txt`, `LICENSE.txt` and an **`Apps`** folder with two files: `dsound.dll` and `sc4panorama.ini`.
+Download the zip from the [latest release](https://github.com/Kuy4sh/sc4-widescreen/releases/latest) from [ModDB](https://www.moddb.com/mods/sc4-panorama) or [Nexus Mods](https://www.nexusmods.com/simcity4/mods/1), or [build it yourself](#%EF%B8%8F-building). It contains `README.txt`, `LICENSE.txt` and an **`Apps`** folder with two files: `dsound.dll` and `sc4panorama.ini`.
 
 1. Drag the `Apps` folder into your game folder and let Windows merge it:
    - GOG: `...\SimCity 4 Deluxe Edition\`
@@ -76,6 +83,13 @@ Width=auto          ; fullscreen only: e.g. 1920, 2560, 3440, 3840
 Height=auto         ; fullscreen only: e.g. 1080, 1440, 2160
 RefreshRate=auto    ; fullscreen only: e.g. 60, 120, 144, 165, 240
 
+[CRT]
+Filter=0            ; 1 = old tube monitor look, borderless only (in game: Ctrl+F11)
+Scanlines=15        ; 0..100
+Mask=4              ; 0..100, red/green/blue stripes
+Vignette=15         ; 0..100, darker corners
+ScanlineSize=auto   ; height of one scanline in pixels
+
 [Panorama]
 Enabled=1           ; 0 = turn the mod off without uninstalling
 Log=0               ; 1 = write sc4panorama.log (for bug reports)
@@ -85,6 +99,33 @@ Log=0               ; 1 = write sc4panorama.log (for bug reports)
 - **Fullscreen:** `auto` uses your desktop resolution, and `RefreshRate=auto` picks the highest rate your monitor supports. If the rate you pick isn't supported, the closest lower one is used. If the resolution isn't supported, your desktop resolution is used.
 - Any `-r1920x1080x32`-style options in your shortcut are replaced by the ini values.
 - If the game is installed under `Program Files`, run Notepad as administrator, or Windows won't let you save the file.
+
+## 📺 CRT filter
+
+An optional tube monitor look. It is **off by default** and works in borderless mode only.
+
+Press <kbd>Ctrl</kbd>+<kbd>F11</kbd> in game to open its menu:
+
+| Key | Action |
+|---|---|
+| <kbd>Ctrl</kbd>+<kbd>F11</kbd> | Open or close the menu |
+| <kbd>↑</kbd> <kbd>↓</kbd> | Choose a line |
+| <kbd>←</kbd> <kbd>→</kbd> | Change the value |
+| <kbd>Enter</kbd> | Switch the filter on or off, or reset to the defaults |
+| <kbd>Esc</kbd> | Close and save |
+
+Changes show at once and are saved to `sc4panorama.ini`.
+
+**Recommended settings**
+
+| Look | Scanlines | Mask | Vignette | Scanline size at 1080p / 1440p / 4K |
+|---|---|---|---|---|
+| Soft PC monitor (default) | 15 | 4 | 15 | Auto (2 / 3 / 4 px) |
+| Retro, stronger lines | 35 | 6 | 35 | 3 / 4 / 6 px |
+
+Tested at 1920×1080; the values for higher resolutions are suggestions.
+
+The filter is a see-through, click-through window laid over the game, so the game's own drawing isn't touched. That also means no screen curvature, blur or glow. It shows up in Windows screenshots (<kbd>Win</kbd>+<kbd>PrtScn</kbd>).
 
 ## 🪟 Why borderless?
 
@@ -108,12 +149,12 @@ SC4 Panorama is a single `dsound.dll` placed next to `SimCity 4.exe`. The game l
 3. **Borderless:** when the game creates its window, the mod removes the title bar and frame and sizes the window to the screen. If the game tries to put them back, the mod undoes it.<br/>
    **Fullscreen:** when the game switches the display mode, the mod adds the refresh rate the game leaves out.
 
-It does this by intercepting a few Windows functions the game calls: `GetCommandLineA`, `CreateWindowExA`, `SetWindowPos` and `MoveWindow`, plus DirectDraw's `SetDisplayMode` in fullscreen. The changes happen only in the game's memory, while it runs.
+It does this by intercepting a few Windows functions the game calls: `GetCommandLineA`, `CreateWindowExA`, `SetWindowPos` and `MoveWindow`, plus DirectDraw's `SetDisplayMode` in fullscreen. For the <kbd>Ctrl</kbd>+<kbd>F11</kbd> menu it watches the keys typed into the game's own window, not other programs. The changes happen only in the game's memory, while it runs.
 
 What it **doesn't** do:
 - change `SimCity 4.exe`, the `.dat` files, your saves or any Windows setting
 - connect to the internet
-- write anything except `sc4panorama.log`, and only when `Log=1`
+- write anything except `sc4panorama.log` (only when `Log=1`) and the `[CRT]` lines of `sc4panorama.ini` (only when you change them in the menu)
 
 The code in [`src/`](src) is commented for anyone who wants to check it. Start with [`src/panorama.h`](src/panorama.h).
 

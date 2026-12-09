@@ -15,12 +15,16 @@
  *     4. borderless mode: removes the window frame and
  *        covers the screen                              (borderless.c)
  *        fullscreen mode: asks for a high refresh rate  (fullscreen.c)
+ *     5. optional, borderless only: lays a CRT monitor
+ *        look over the game window                      (crt.c)
+ *        and a Ctrl+F11 menu to adjust it               (crt_menu.c)
  *
  *   "Hooking" here always means the same thing: in the game's import table
  *   (the list of Windows functions it calls) one entry is swapped for a
  *   replacement function, which adjusts the arguments and then calls the real one
- *   (iat.c). The game's files are never changed. The only file this dll
- *   writes is sc4panorama.log, and only when Log=1. It never goes online.
+ *   (iat.c). The game's files are never changed. The only files this dll
+ *   writes are sc4panorama.log (when Log=1) and the [CRT] lines of
+ *   sc4panorama.ini (when changed in the menu). It never goes online.
  */
 #pragma once
 #define WIN32_LEAN_AND_MEAN
@@ -28,7 +32,11 @@
 #include <objbase.h>
 #include <ddraw.h>
 
-#define PANORAMA_VERSION "1.0.0"
+#define PANORAMA_VERSION "1.1.0"
+
+#define CRT_DEFAULT_SCANLINES 15
+#define CRT_DEFAULT_MASK      4
+#define CRT_DEFAULT_VIGNETTE  15
 
 typedef struct {
     int enabled;      /* [Panorama] Enabled - 0 turns everything off            */
@@ -37,6 +45,11 @@ typedef struct {
     int width;        /* resolution the game will run at (worked out at startup) */
     int height;
     int refresh_rate; /* [Display] RefreshRate, fullscreen only. 0 = "auto"      */
+    int crt;           /* [CRT] Filter - 1 draws the tube monitor look, borderless only */
+    int crt_scanlines; /* [CRT] strengths in percent, 0..100                    */
+    int crt_mask;
+    int crt_vignette;
+    int crt_line_size; /* [CRT] ScanlineSize in pixels. 0 = "auto"              */
 } config_t;
 
 extern config_t cfg;
@@ -44,6 +57,7 @@ extern const char panorama_tag[];
 
 /* main.c */
 void log_line(const char *fmt, ...);
+void save_setting(const char *section, const char *key, const char *value);
 
 /* iat.c */
 void *iat_hook(HMODULE module, const char *dll, const char *function, void *replacement);
@@ -57,6 +71,13 @@ void cmdline_install(HMODULE game);
 
 /* borderless.c */
 void borderless_install(HMODULE game, int screen_width, int screen_height);
+
+/* crt.c */
+void crt_attach(HWND game, int width, int height);
+void crt_apply(void);
+
+/* crt_menu.c */
+void crt_menu_install(HWND game, int screen_width, int screen_height);
 
 /* fullscreen.c */
 int   display_mode_exists(DWORD width, DWORD height);
